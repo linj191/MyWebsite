@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Jenny</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body style="min-height:100vh;display:flex;flex-direction:column;">
+    <header class="topbar">
+        <div class="container" style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="logo" style="margin-bottom: 0.3rem;">Jenny's Journey</div>
+            <nav class="main-nav" style="display: flex; gap: 2rem; align-items: center; justify-content: center;">
+                <a href="index.html">About</a>
+                <a href="mailto:JL191@iu.edu">Email</a>
+                <a href="https://www.linkedin.com/in/jlin191" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="contact.html">Contact Form</a>
+            </nav>
+        </div>
+    </header>
+    <main style="flex:1 0 auto;">
+        <section class="intro-text contact-section" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <h2 style="text-align:center; margin-bottom:0.2em;">Send me a message!</h2>
+            <p style="text-align:center; margin-top:0; margin-bottom:1.2em;">Please fill in the form below to send me a message.</p>
+            <form id="contactForm" action="thankyou.html" method="GET" novalidate style="width:100%; max-width:340px; background:#fff; border:2.5px solid #fff; border-radius:14px; box-shadow:0 4px 24px 0 rgba(0,0,0,0.09); padding:1.5em 1.2em; display:flex; flex-direction:column; align-items:stretch;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name*</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                        <span class="error" id="firstNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name*</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                        <span class="error" id="lastNameError"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address*</label>
+                    <input type="email" id="email" name="email" required pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$">
+                    <span class="error" id="emailError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password*</label>
+                    <input type="password" id="password" name="password" required minlength="8">
+                    <span class="error" id="passwordError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password*</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required minlength="8">
+                    <span class="error" id="confirmPasswordError"></span>
+                </div>
+                <button type="submit" class="submit-btn" style="margin-top:0.5em; background:#111; color:#fff; border-radius:6px; font-weight:600; font-size:1em;">Submit</button>
+            </form>
+        </section>
+    </main>
+    <footer style="flex-shrink:0;">
+        <div style="text-align:center; margin-top:2em; color:#888; font-size:1em;">&copy; 2025 Jenny's Journey</div>
+    </footer>
+    <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        let valid = true;
+        document.querySelectorAll('.error').forEach(el => el.textContent = '');
+        // First Name
+        const firstName = document.getElementById('firstName');
+        if (!firstName.value.trim()) {
+            document.getElementById('firstNameError').textContent = 'First name is required.';
+            valid = false;
+        }
+        // Last Name
+        const lastName = document.getElementById('lastName');
+        if (!lastName.value.trim()) {
+            document.getElementById('lastNameError').textContent = 'Last name is required.';
+            valid = false;
+        }
+        // Email
+        const email = document.getElementById('email');
+        const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+        if (!email.value.trim()) {
+            document.getElementById('emailError').textContent = 'Email is required.';
+            valid = false;
+        } else if (!emailPattern.test(email.value)) {
+            document.getElementById('emailError').textContent = 'Please enter a valid email address.';
+            valid = false;
+        }
+        // Password
+        const password = document.getElementById('password');
+        if (!password.value) {
+            document.getElementById('passwordError').textContent = 'Password is required.';
+            valid = false;
+        } else if (password.value.length < 8) {
+            document.getElementById('passwordError').textContent = 'Password must be at least 8 characters.';
+            valid = false;
+        }
+        // Confirm Password
+        const confirmPassword = document.getElementById('confirmPassword');
+        if (!confirmPassword.value) {
+            document.getElementById('confirmPasswordError').textContent = 'Please confirm your password.';
+            valid = false;
+        } else if (confirmPassword.value !== password.value) {
+            document.getElementById('confirmPasswordError').textContent = 'Passwords do not match.';
+            valid = false;
+        }
+        if (!valid) {
+            e.preventDefault();
+        }
+    });
+    </script>
+</body>
+</html>
